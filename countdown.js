@@ -13,7 +13,6 @@ const reminder = document.querySelector('#clock-out-reminder');
 const reminderTrack = document.querySelector('#reminder-track');
 const reminderStatus = document.querySelector('#reminder-status');
 const playReminderButton = document.querySelector('#play-reminder');
-const enableReminderButton = document.querySelector('#enable-reminder');
 const formatter = new Intl.NumberFormat('zh-CN');
 const storageKey = 'after-work-countdown.time';
 
@@ -39,12 +38,10 @@ function loadReminderBuffer() {
   return reminderBuffer;
 }
 
-function enableReminderAudio() {
+function prepareReminderAudio() {
   try {
     audioContext ??= new AudioContext();
-    audioContext.resume().then(() => {
-      enableReminderButton.hidden = true;
-    }).catch(() => {});
+    if (audioContext.state !== 'running') audioContext.resume().catch(() => {});
     loadReminderBuffer().catch(() => {});
   } catch {
     // The built-in audio player is still available.
@@ -92,7 +89,6 @@ async function playReminderAudio() {
 }
 
 playReminderButton.addEventListener('click', playReminderAudio);
-enableReminderButton.addEventListener('click', enableReminderAudio);
 
 function updateCountdown() {
   window.clearTimeout(timeoutId);
@@ -104,7 +100,6 @@ function updateCountdown() {
 
   if (finished) {
     deadline = null;
-    enableReminderButton.hidden = true;
     headline.textContent = '到点了，下班！';
     announcement.textContent = '到点了，下班！';
     document.body.classList.add('is-finished');
@@ -125,6 +120,7 @@ function startCountdown(time) {
   const [hour, minute] = time.split(':').map(Number);
   deadline = new Date().setHours(hour, minute, 0, 0);
   timerWasRunning = deadline > Date.now();
+  if (timerWasRunning) prepareReminderAudio();
   reminder.hidden = true;
   stopReminderAudio();
   clockOutValue.textContent = time;
@@ -135,7 +131,6 @@ function startCountdown(time) {
 }
 
 function saveAndStart(time) {
-  enableReminderAudio();
   try {
     window.localStorage.setItem(storageKey, time);
   } catch {
@@ -208,5 +203,7 @@ try {
 }
 if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(savedTime)) {
   startCountdown(savedTime);
-  enableReminderButton.hidden = !timerWasRunning || typeof AudioContext !== 'function';
+  if (timerWasRunning && audioContext?.state === 'suspended') {
+    document.addEventListener('click', prepareReminderAudio, { capture: true, once: true });
+  }
 }
