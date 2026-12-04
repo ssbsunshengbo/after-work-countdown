@@ -19,6 +19,8 @@
   --button: #d94424;
   --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
   --artwork: url("./assets/artwork.webp");
+  --empty-door: url("./assets/empty-door.webp");
+  --briefcase: url("./assets/running-briefcase.webp");
 }
 
 * {
@@ -335,6 +337,7 @@ button:focus-visible {
 }
 
 .hero-art {
+  position: relative;
   width: 100%;
   aspect-ratio: 704 / 813;
   background-size: 218.18% 125.95%;
@@ -344,8 +347,162 @@ button:focus-visible {
   mask-composite: intersect;
 }
 
+.is-finished h1 {
+  font-size: clamp(2rem, 14.25cqi, 7rem);
+}
+
 .is-finished .seconds {
   color: var(--vermilion);
+  font-size: clamp(3.4rem, 15cqi, 8.4rem);
+}
+
+.is-finished .unit {
+  font-size: clamp(1.45rem, 5cqi, 2.75rem);
+}
+
+.clock-out-reminder {
+  max-width: 33rem;
+  padding-top: 1rem;
+}
+
+.reminder-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+}
+
+.reminder-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.reminder-heading a {
+  color: var(--vermilion);
+  font-size: .9rem;
+  text-underline-offset: .18em;
+}
+
+.reminder-settings {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1rem;
+  font-size: .9rem;
+}
+
+.reminder-settings summary,
+.sound-button {
+  color: var(--vermilion);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-settings label {
+  display: block;
+  margin-block: .8rem .35rem;
+}
+
+.reminder-settings input {
+  max-width: 100%;
+  font: inherit;
+}
+
+.reminder-settings input::file-selector-button,
+.sound-button {
+  padding: .45rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  color: var(--vermilion);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-button {
+  margin-top: .5rem;
+}
+
+.reminder-hint,
+.reminder-status {
+  margin: .45rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.reminder-status:empty {
+  display: none;
+}
+
+.is-finished .hero-art,
+.is-running-out .hero-art::after {
+  background-image: var(--empty-door);
+}
+
+.is-running-out .hero-art::after {
+  position: absolute;
+  inset: 0;
+  background-position: inherit;
+  background-size: inherit;
+  background-repeat: no-repeat;
+  clip-path: polygon(65.1% 14.8%, 85.8% 3.8%, 89.9% 4.9%, 89.9% 82.9%, 65.1% 75.8%);
+  content: "";
+}
+
+.briefcase-runner {
+  display: none;
+  position: absolute;
+  top: 27.4%;
+  left: 0;
+  width: 72%;
+  aspect-ratio: 1;
+  transform-origin: 50% 65%;
+}
+
+.is-running-out .briefcase-runner {
+  display: block;
+  animation: through-door 1.46s ease-in both;
+}
+
+.runner-bag,
+.runner-leg {
+  position: absolute;
+  inset: 0;
+  background: var(--briefcase) center / contain no-repeat;
+}
+
+.runner-bag {
+  clip-path: polygon(0 0, 100% 0, 100% 53%, 66.2% 53%, 53% 56.4%, 37% 59.6%, 0 60%);
+}
+
+.runner-back-leg {
+  clip-path: polygon(33% 56.8%, 54.3% 55.2%, 53% 58.8%, 46% 71%, 47% 91%, 0 91%, 0 70%);
+  transform-origin: 46% 57%;
+  animation: run-stride .32s ease-in-out 4 alternate both;
+}
+
+.runner-front-leg {
+  clip-path: polygon(52% 56.8%, 66% 52.2%, 100% 62%, 100% 90%, 54% 90%, 52% 60%);
+  transform-origin: 60% 55%;
+  animation: run-stride .32s ease-in-out 4 alternate-reverse both;
+}
+
+@keyframes run-stride {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(9deg); }
+}
+
+@keyframes through-door {
+  0% { transform: translate(0) scale(1); opacity: 1; }
+  25% { transform: translate(6%, -3%) scale(.91); }
+  48% { transform: translate(16%, -1%) scale(.76); }
+  68% { transform: translate(26%, -4%) scale(.59); }
+  80% { opacity: 1; }
+  100% { transform: translate(45%, -6%) scale(.28); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-running-out .briefcase-runner {
+    display: none;
+  }
 }
 
 .visually-hidden {
@@ -372,5 +529,23 @@ button:focus-visible {
   .hero-art {
     width: min(87%, 27rem);
     margin: 1.6rem auto 0;
+  }
+
+  .is-finished .hero {
+    position: relative;
+  }
+
+  .is-finished .timer {
+    display: flex;
+    align-items: center;
+    min-height: clamp(9.75rem, 48vw, 13rem);
+  }
+
+  .is-finished .hero-art {
+    position: absolute;
+    top: 2.9rem;
+    right: max(0px, calc((100% - 32rem) / 2));
+    width: min(42%, 12rem);
+    margin: 0;
   }
 }

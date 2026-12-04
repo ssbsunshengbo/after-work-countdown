@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#f6e9d8">
     <meta name="description" content="选好你的下班时间，看看还有多少秒能下班。">
     <title>下班读秒</title>
-    <link rel="stylesheet" href="./style.css?v=2">
-    <script src="./countdown.js?v=2" defer></script>
+    <link rel="stylesheet" href="./style.css?v=3">
+    <link rel="preload" href="./assets/empty-door.webp" as="image">
+    <link rel="preload" href="./assets/running-briefcase.webp" as="image">
+    <script src="./countdown.js?v=3" defer></script>
   </head>
   <body>
     <div class="page">
@@ -26,6 +28,15 @@
             </div>
           </div>
 
+          <section id="clock-out-reminder" class="clock-out-reminder" aria-labelledby="reminder-title" hidden>
+            <div class="reminder-heading">
+              <h2 id="reminder-title">下班铃</h2>
+              <a href="https://music.apple.com/us/song/going-home-studio-recording/258622477"
+                target="_blank" rel="noopener noreferrer">Kenny G · Going Home</a>
+            </div>
+            <button id="play-reminder" class="sound-button" type="button" hidden>播放下班铃</button>
+          </section>
+
           <form id="countdown-form" class="time-form">
             <label id="clock-out-label" class="time-label" for="clock-out">几点下班？</label>
             <div class="form-controls">
@@ -37,6 +48,15 @@
               <button class="start-button" type="submit">开始倒数</button>
             </div>
           </form>
+
+          <details class="reminder-settings">
+            <summary>设置下班铃</summary>
+            <label for="reminder-file">选择本机音频</label>
+            <input id="reminder-file" type="file" accept="audio/*,.m4a,.mp3,.wav">
+            <p class="reminder-hint">整首从 0:22 起播 27 秒，短铃声从头播。音频保存在此浏览器。</p>
+            <p id="reminder-status" class="reminder-status" role="status"></p>
+            <button id="preview-reminder" class="sound-button" type="button" hidden>试听</button>
+          </details>
 
           <dialog id="time-picker" class="time-picker" aria-labelledby="picker-title" closedby="any">
             <form id="picker-form" class="picker-form" method="dialog" autocomplete="off">
@@ -61,7 +81,13 @@
           <p id="announcement" class="visually-hidden" role="status"></p>
         </section>
 
-        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="briefcase-runner">
+            <span class="runner-leg runner-back-leg"></span>
+            <span class="runner-leg runner-front-leg"></span>
+            <span class="runner-bag"></span>
+          </div>
+        </div>
       </main>
     </div>
   </body>
