@@ -1,0 +1,256 @@
+@font-face {
+  font-family: Anton;
+  src: url("./assets/anton.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("./assets/notoserifsc.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f6e9d8;
+  --ink: #212720;
+  --vermilion: #b8321b;
+  --button: #d94424;
+  --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --artwork: url("./assets/artwork.webp");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 48% 30%, #f7ecdc 0%, transparent 75%), var(--paper);
+  font-family: system-ui, sans-serif;
+}
+
+.page {
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: clamp(1.2rem, 2.15vw, 2.25rem) clamp(1.2rem, 4.35vw, 4.6rem) 2rem;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, .65vw, .7rem);
+  padding-bottom: clamp(.65rem, .85vw, 1rem);
+  border-bottom: clamp(2px, .26vw, 4px) solid var(--ink);
+  font: 900 clamp(1.65rem, 3.7vw, 3.65rem)/1.2 var(--serif);
+}
+
+.masthead-mark,
+.hero-art {
+  background-image: var(--artwork);
+  background-repeat: no-repeat;
+  mix-blend-mode: darken;
+}
+
+.masthead-mark {
+  display: block;
+  width: clamp(3.7rem, 8.45vw, 8.45rem);
+  aspect-ratio: 140 / 125;
+  flex: none;
+  background-size: 1097.14% 819.2%;
+  background-position: 4.441% 2.892%;
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 90% 39%, 90% 100%, 0 100%);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 6%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(.35rem, 1.2vw, 1.4rem);
+  align-items: start;
+  margin-top: clamp(2rem, 3.55vw, 3.7rem);
+}
+
+.hero-content {
+  min-width: 0;
+  container-type: inline-size;
+  padding-top: clamp(.25rem, 1vw, 1.25rem);
+}
+
+h1 {
+  margin: 0;
+  font: 900 clamp(2rem, 15.2cqi, 7.7rem)/1.14 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.timer {
+  padding-block: .25rem clamp(.5rem, 1.25vw, 1.3rem);
+  overflow: clip;
+  border-bottom: clamp(2px, .25vw, 4px) dotted var(--ink);
+}
+
+.readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2cqi;
+  white-space: nowrap;
+  transform: scaleX(.675);
+  transform-origin: left;
+}
+
+.seconds {
+  font: 400 clamp(4rem, 45.5cqi, 23rem)/1.04 Anton, Impact, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.002em;
+}
+
+.unit {
+  color: var(--vermilion);
+  font: 900 clamp(2rem, 13cqi, 6.3rem)/1 var(--serif);
+  transform: scaleX(1.48);
+  transform-origin: left;
+}
+
+.time-form {
+  max-width: 44rem;
+  padding-top: clamp(1.2rem, 2vw, 2.05rem);
+}
+
+.time-form label {
+  display: block;
+  width: fit-content;
+  margin-bottom: clamp(.75rem, 1.25vw, 1.25rem);
+  font: 900 clamp(1.45rem, 6.1cqi, 3.1rem)/1.2 var(--serif);
+}
+
+.form-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(.65rem, 1.35vw, 1.4rem);
+}
+
+.time-field {
+  position: relative;
+}
+
+.time-field input,
+button {
+  display: block;
+  width: 100%;
+  min-height: clamp(3.2rem, 6.2vw, 6.1rem);
+  margin: 0;
+  border-radius: clamp(.45rem, 1vw, 1.05rem);
+}
+
+.time-field input {
+  padding: .2em 1.4em .23em .48em;
+  border: clamp(2px, .3vw, 5px) solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font: 700 clamp(1.45rem, 7.1cqi, 3.6rem)/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-field input[aria-invalid="true"] {
+  border-color: var(--vermilion);
+}
+
+.clock-icon {
+  position: absolute;
+  top: 50%;
+  right: clamp(.65rem, 1.65vw, 1.55rem);
+  width: clamp(1.1rem, 2.9vw, 2.75rem);
+  aspect-ratio: 1;
+  border: clamp(2px, .26vw, 4px) solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.clock-icon::after {
+  position: absolute;
+  top: 17%;
+  left: 43%;
+  width: 30%;
+  height: 38%;
+  border-left: clamp(2px, .23vw, 4px) solid currentColor;
+  border-bottom: clamp(2px, .23vw, 4px) solid currentColor;
+  border-radius: 0 0 0 2px;
+  content: "";
+}
+
+button {
+  padding: .2em .35em .28em;
+  border: 0;
+  color: #fff3e2;
+  background: var(--button);
+  font: 900 clamp(1.3rem, 6.25cqi, 3.1rem)/1 var(--serif);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c5361d;
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.time-error {
+  margin: .85rem 0 0;
+  color: var(--vermilion);
+  font-weight: 650;
+}
+
+.hero-art {
+  width: 100%;
+  aspect-ratio: 704 / 813;
+  background-size: 218.18% 125.95%;
+  background-position: 100% 91%;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 98%, transparent),
+    linear-gradient(transparent, #000 3%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.is-finished .seconds {
+  color: var(--vermilion);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.85rem;
+  }
+
+  .hero-content {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+  }
+
+  .hero-art {
+    width: min(87%, 27rem);
+    margin: 1.6rem auto 0;
+  }
+}

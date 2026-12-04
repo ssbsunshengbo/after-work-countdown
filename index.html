@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6e9d8">
+    <meta name="description" content="输入你的下班时间，看看还有多少秒能下班。">
+    <title>下班读秒</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./countdown.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <span class="masthead-mark" aria-hidden="true"></span>
+        <span class="masthead-name">下班读秒</span>
+      </header>
+
+      <main class="hero">
+        <section class="hero-content" aria-labelledby="headline">
+          <h1 id="headline">距离下班还有</h1>
+          <div class="timer" role="timer" aria-label="剩余时间">
+            <div class="readout">
+              <span id="seconds" class="seconds">—</span>
+              <span class="unit">秒</span>
+            </div>
+          </div>
+
+          <form id="countdown-form" class="time-form" novalidate>
+            <label for="clock-out">几点下班？</label>
+            <div class="form-controls">
+              <div class="time-field">
+                <input id="clock-out" name="clock-out" type="text" inputmode="numeric"
+                  value="18:00" maxlength="5" autocomplete="off" spellcheck="false"
+                  aria-describedby="time-error" required>
+                <span class="clock-icon" aria-hidden="true"></span>
+              </div>
+              <button type="submit">开始倒数</button>
+            </div>
+            <p id="time-error" class="time-error" role="alert" hidden>请输入有效的 24 小时时间，例如 18:30 或 1830。</p>
+          </form>
+          <p id="announcement" class="visually-hidden" role="status"></p>
+        </section>
+
+        <div class="hero-art" aria-hidden="true"></div>
+      </main>
+    </div>
+  </body>
+</html>
