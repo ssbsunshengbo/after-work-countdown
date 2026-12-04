@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8efdf">
+  <meta name="description" content="下班读秒是一个 macOS 桌面挂件。实时看今日已赚、本月已赚和下班倒计时。">
+  <title>下班读秒 · macOS 桌面挂件</title>
+  <link rel="icon" href="../assets/running-briefcase.webp" type="image/webp">
+  <link rel="stylesheet" href="./promo.css">
+  <script src="./promo.js" defer></script>
+</head>
+<body>
+  <header class="site-header layout">
+    <a class="brand" href="./" aria-label="下班读秒首页">
+      <span class="brand-icon"><img src="../assets/running-briefcase.webp" alt="" width="38" height="38"></span>
+      <span>下班读秒</span>
+    </a>
+    <nav aria-label="导航">
+      <a href="#demo">挂件演示</a>
+      <a href="#features">功能</a>
+      <a class="nav-download" href="#download">下载</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero layout" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="platform"><span class="platform-icon" aria-hidden="true"></span>macOS 桌面挂件</p>
+        <h1 id="hero-title">今天赚了多少？<br><em>还有多久下班？</em></h1>
+        <p class="intro">把挂件放在屏幕一角，抬眼就能看到正在涨的今日收入、本月累计和下班倒计时。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.1.2/after-work-countdown-macos-arm64.zip">下载 Mac 版</a>
+          <a class="text-link" href="#demo">先试试演示</a>
+        </div>
+        <p class="requirements">Apple 芯片 Mac · macOS 13 或更新版本</p>
+      </div>
+
+      <section id="demo" class="demo" aria-labelledby="demo-title">
+        <header class="demo-header">
+          <h2 id="demo-title">实时挂件演示</h2>
+          <span>示例数据</span>
+        </header>
+        <div class="desktop-scene">
+          <div class="wallpaper" aria-hidden="true"></div>
+          <div class="desk-menu" aria-hidden="true">
+            <span class="desk-time"><i></i> <span id="demo-wall-time">15:44</span></span>
+          </div>
+
+          <div class="widget" id="demo-widget" aria-label="下班读秒挂件">
+            <div class="widget-art" aria-hidden="true">
+              <span class="mini-door"></span>
+              <img src="../assets/running-briefcase.webp" alt="" width="112" height="112">
+            </div>
+            <div class="widget-heading">
+              <h3>下班读秒</h3>
+              <a href="#ledger-example">工时本</a>
+            </div>
+            <dl class="widget-money">
+              <div>
+                <dt>今日已赚</dt>
+                <dd id="demo-today"><span class="sr-only">人民币</span><span class="amount-symbol" aria-hidden="true">¥</span><span class="amount-base">386.25</span><span class="amount-tail" aria-hidden="true"><span>0</span><span>0</span><span>0</span></span></dd>
+              </div>
+              <div>
+                <dt>本月已赚</dt>
+                <dd id="demo-month"><span class="sr-only">人民币</span><span class="amount-symbol" aria-hidden="true">¥</span><span class="amount-base">9,186.25</span><span class="amount-tail" aria-hidden="true"><span>0</span><span>0</span><span>0</span></span></dd>
+              </div>
+            </dl>
+            <div class="widget-footer">
+              <p><span id="clock-label">距下班</span> <time id="demo-clock" role="timer">02:15:09</time></p>
+              <button id="demo-checkout" type="button">下班打卡</button>
+            </div>
+          </div>
+        </div>
+        <footer class="demo-controls">
+          <p id="demo-status" role="status"><span class="status-dot"></span><span id="demo-status-text">演示中</span></p>
+          <div>
+            <button id="demo-speed" type="button" aria-pressed="false">加速 60×</button>
+            <button id="demo-due" type="button">跳到下班</button>
+            <button id="demo-pause" type="button">暂停</button>
+            <button id="demo-reset" type="button">重播</button>
+          </div>
+        </footer>
+        <noscript><p class="no-script">开启 JavaScript 后可体验实时滚动和下班结算。</p></noscript>
+      </section>
+    </section>
+
+    <section id="features" class="features layout" aria-labelledby="features-title">
+      <header class="section-heading">
+        <h2 id="features-title">收入、时间和打卡</h2>
+        <p>挂件负责随时看，工时本负责记下来。</p>
+      </header>
+
+      <div class="feature-grid">
+        <article>
+          <div class="feature-icon coins" aria-hidden="true">¥</div>
+          <h3>看收入实时滚动</h3>
+          <p>按月薪和本月工作日折算。小数尾数会滚动，点「下班打卡」后，今日和本月金额一起结算。</p>
+        </article>
+        <article>
+          <div class="feature-icon timer-icon" aria-hidden="true"><span></span></div>
+          <h3>到点就下班</h3>
+          <p>选好下班时间，挂件按时、分、秒倒数。归零时，公文包跑出门，下班铃响起来。</p>
+        </article>
+        <article>
+          <div class="feature-icon book" aria-hidden="true"><span></span></div>
+          <h3>打卡记在本机</h3>
+          <p>月薪、设置和打卡记录保存在这台 Mac 上。工时本支持补录、修改记录和导出 CSV。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ledger-example" class="ledger-exhibit layout" aria-labelledby="ledger-title">
+      <div class="ledger-copy">
+        <h2 id="ledger-title">打开工时本，<br>看看每天上了多久班。</h2>
+        <p>在挂件上打卡，工时本会同步记下上下班时间。想补登某天的记录，也可以随时修改。</p>
+        <div class="ledger-example-pay">
+          <div><span>示例月薪</span><strong>¥18,400</strong></div>
+          <div><span>本月工作日</span><strong>23 天</strong></div>
+        </div>
+      </div>
+      <div class="ledger-sheet">
+        <div class="ledger-sheet-head">
+          <h3>我的工时本</h3><span>示例记录</span>
+        </div>
+        <table>
+          <thead><tr><th scope="col">日期</th><th scope="col">上班</th><th scope="col">下班</th><th scope="col">工时</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">12 月 18 日</th><td>11:53</td><td id="demo-table-end">—</td><td id="demo-table-status">上班中</td></tr>
+            <tr><th scope="row">12 月 17 日</th><td>09:25</td><td>18:12</td><td>8 小时 47 分</td></tr>
+            <tr><th scope="row">12 月 16 日</th><td>09:41</td><td>18:05</td><td>8 小时 24 分</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="download" class="download layout" aria-labelledby="download-title">
+      <div class="download-panel">
+        <img class="download-art" src="../assets/running-briefcase.webp" alt="" width="160" height="160" loading="lazy">
+        <div class="download-copy">
+          <h2 id="download-title">下载下班读秒</h2>
+          <p>解压 ZIP，双击「下班读秒.app」。挂件出现后，设置月薪和下班时间，再点「上班打卡」。</p>
+        </div>
+        <div class="download-action">
+          <a class="button download-button" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.1.2/after-work-countdown-macos-arm64.zip">下载 Mac 版</a>
+          <a class="release-link" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/tag/v1.1.2">GitHub 发布页 · v1.1.2</a>
+        </div>
+      </div>
+      <p class="download-note">Apple 芯片 Mac · macOS 13+。目前是预览包，尚未经过 Apple 公证，首次打开时系统可能提示无法验证开发者。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer layout">
+    <a class="brand" href="./"><span>下班读秒</span></a>
+    <div>
+      <a href="../">网页版倒计时</a>
+      <a href="https://github.com/ssbsunshengbo/after-work-countdown">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
