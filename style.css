@@ -122,7 +122,7 @@ h1 {
   padding-top: clamp(1.2rem, 2vw, 2.05rem);
 }
 
-.time-form label {
+.time-label {
   display: block;
   width: fit-content;
   margin-bottom: clamp(.75rem, 1.25vw, 1.25rem);
@@ -135,12 +135,7 @@ h1 {
   gap: clamp(.65rem, 1.35vw, 1.4rem);
 }
 
-.time-field {
-  position: relative;
-}
-
-.time-field input,
-button {
+.form-controls button {
   display: block;
   width: 100%;
   min-height: clamp(3.2rem, 6.2vw, 6.1rem);
@@ -148,17 +143,19 @@ button {
   border-radius: clamp(.45rem, 1vw, 1.05rem);
 }
 
-.time-field input {
+.time-field {
+  position: relative;
   padding: .2em 1.4em .23em .48em;
   border: clamp(2px, .3vw, 5px) solid var(--ink);
   color: var(--ink);
   background: transparent;
   font: 700 clamp(1.45rem, 7.1cqi, 3.6rem)/1 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+  text-align: left;
 }
 
-.time-field input[aria-invalid="true"] {
-  border-color: var(--vermilion);
+.time-field:hover {
+  background: #efe0c9;
 }
 
 .clock-icon {
@@ -186,15 +183,18 @@ button {
 }
 
 button {
+  cursor: pointer;
+}
+
+.start-button {
   padding: .2em .35em .28em;
   border: 0;
   color: #fff3e2;
   background: var(--button);
   font: 900 clamp(1.3rem, 6.25cqi, 3.1rem)/1 var(--serif);
-  cursor: pointer;
 }
 
-button:hover {
+.start-button:hover {
   background: #c5361d;
 }
 
@@ -202,16 +202,136 @@ button:active {
   transform: translateY(2px);
 }
 
-button:focus-visible,
-input:focus-visible {
+button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 
-.time-error {
-  margin: .85rem 0 0;
-  color: var(--vermilion);
-  font-weight: 650;
+.time-picker {
+  width: min(calc(100% - 2rem), 26rem);
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: .65rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: .35rem .4rem 0 rgb(33 39 32 / .65);
+}
+
+.time-picker::backdrop {
+  background: rgb(33 39 32 / .48);
+}
+
+.picker-form {
+  padding: clamp(.85rem, 5vw, 1.5rem);
+}
+
+.picker-form h2 {
+  margin: 0 0 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 3px dotted var(--ink);
+  font: 900 clamp(1.8rem, 7vw, 2.4rem)/1.2 var(--serif);
+}
+
+.picker-wheels,
+.picker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.picker-wheels fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker-wheels legend {
+  margin: 0 auto .45rem;
+  padding: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.time-options {
+  position: relative;
+  max-height: clamp(8.5rem, 38dvh, 13rem);
+  padding: .2rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border: 2px solid var(--ink);
+  border-radius: .45rem;
+  background: #fcf1e1;
+  scrollbar-width: thin;
+  scrollbar-color: #9c8267 #fcf1e1;
+}
+
+.time-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.time-option input {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.time-option span {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  border-radius: .25rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-option:hover span {
+  background: #efe0c9;
+}
+
+.time-option input:checked + span {
+  color: #fff3e2;
+  background: var(--vermilion);
+}
+
+.time-option input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.time-option input:checked:focus-visible + span {
+  outline-color: #fff3e2;
+}
+
+.picker-actions {
+  margin-top: 1rem;
+  padding-top: .9rem;
+  border-top: 3px dotted var(--ink);
+}
+
+.picker-actions button {
+  min-height: 2.75rem;
+  border-radius: .45rem;
+  font-size: 1.15rem;
+}
+
+.cancel-button {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.cancel-button:hover {
+  background: #efe0c9;
 }
 
 .hero-art {

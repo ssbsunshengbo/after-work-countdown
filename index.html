@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6e9d8">
-    <meta name="description" content="输入你的下班时间，看看还有多少秒能下班。">
+    <meta name="description" content="选好你的下班时间，看看还有多少秒能下班。">
     <title>下班读秒</title>
-    <link rel="stylesheet" href="./style.css">
-    <script src="./countdown.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=2">
+    <script src="./countdown.js?v=2" defer></script>
   </head>
   <body>
     <div class="page">
@@ -26,19 +26,38 @@
             </div>
           </div>
 
-          <form id="countdown-form" class="time-form" novalidate>
-            <label for="clock-out">几点下班？</label>
+          <form id="countdown-form" class="time-form">
+            <label id="clock-out-label" class="time-label" for="clock-out">几点下班？</label>
             <div class="form-controls">
-              <div class="time-field">
-                <input id="clock-out" name="clock-out" type="text" inputmode="numeric"
-                  value="18:00" maxlength="5" autocomplete="off" spellcheck="false"
-                  aria-describedby="time-error" required>
+              <button id="clock-out" class="time-field" type="button" aria-haspopup="dialog"
+                aria-controls="time-picker" aria-labelledby="clock-out-label clock-out-value">
+                <span id="clock-out-value">18:00</span>
                 <span class="clock-icon" aria-hidden="true"></span>
-              </div>
-              <button type="submit">开始倒数</button>
+              </button>
+              <button class="start-button" type="submit">开始倒数</button>
             </div>
-            <p id="time-error" class="time-error" role="alert" hidden>请输入有效的 24 小时时间，例如 18:30 或 1830。</p>
           </form>
+
+          <dialog id="time-picker" class="time-picker" aria-labelledby="picker-title" closedby="any">
+            <form id="picker-form" class="picker-form" method="dialog" autocomplete="off">
+              <h2 id="picker-title">几点下班？</h2>
+              <div class="picker-wheels">
+                <fieldset>
+                  <legend>小时</legend>
+                  <div id="picker-hours" class="time-options"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>分钟</legend>
+                  <div id="picker-minutes" class="time-options"></div>
+                </fieldset>
+              </div>
+              <div class="picker-actions">
+                <button id="cancel-picker" class="cancel-button" type="button">取消</button>
+                <button class="start-button" type="submit">开始倒数</button>
+              </div>
+            </form>
+          </dialog>
+
           <p id="announcement" class="visually-hidden" role="status"></p>
         </section>
 
