@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8efdf">
-  <meta name="description" content="下班读秒是一个 macOS 桌面挂件。实时看今日已赚、本月已赚和下班倒计时。">
-  <title>下班读秒 · macOS 桌面挂件</title>
+  <meta name="description" content="牛马收工是一个 macOS 桌面挂件。实时看今日已赚、本月已赚和下班倒计时。">
+  <title>牛马收工 · macOS 桌面挂件</title>
   <link rel="icon" href="../assets/running-briefcase.webp" type="image/webp">
-  <link rel="stylesheet" href="./promo.css">
-  <script src="./promo.js" defer></script>
+  <link rel="stylesheet" href="./promo.css?v=1.2.0">
+  <script src="./promo.js?v=1.2.0" defer></script>
 </head>
 <body>
   <header class="site-header layout">
-    <a class="brand" href="./" aria-label="下班读秒首页">
+    <a class="brand" href="./" aria-label="牛马收工首页">
       <span class="brand-icon"><img src="../assets/running-briefcase.webp" alt="" width="38" height="38"></span>
-      <span>下班读秒</span>
+      <span>牛马收工</span>
     </a>
     <nav aria-label="导航">
       <a href="#demo">挂件演示</a>
@@ -30,7 +30,7 @@
         <h1 id="hero-title">今天赚了多少？<br><em>还有多久下班？</em></h1>
         <p class="intro">把挂件放在屏幕一角，抬眼就能看到正在涨的今日收入、本月累计和下班倒计时。</p>
         <div class="hero-actions">
-          <a class="button primary" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.1.2/after-work-countdown-macos-arm64.zip">下载 Mac 版</a>
+          <a class="button primary" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.2.0/niuma-shougong-macos-arm64.zip">下载 Mac 版</a>
           <a class="text-link" href="#demo">先试试演示</a>
         </div>
         <p class="requirements">Apple 芯片 Mac · macOS 13 或更新版本</p>
@@ -43,18 +43,30 @@
         </header>
         <div class="desktop-scene">
           <div class="wallpaper" aria-hidden="true"></div>
-          <div class="desk-menu" aria-hidden="true">
-            <span class="desk-time"><i></i> <span id="demo-wall-time">15:44</span></span>
+          <div class="desk-menu">
+            <div class="desk-menu-control" id="demo-menu-control">
+              <button class="desk-trigger" id="demo-menu-trigger" type="button" aria-label="牛马收工菜单栏图标" aria-expanded="false" aria-controls="demo-menu">
+                <span class="desk-timer" aria-hidden="true"></span>
+              </button>
+              <div class="desk-popover" id="demo-menu" hidden>
+                <button id="demo-show-widget" type="button">显示挂件</button>
+                <a id="demo-open-ledger" href="#ledger-example">打开工时本</a>
+              </div>
+            </div>
+            <span class="desk-time" id="demo-wall-time" aria-hidden="true">15:44</span>
           </div>
 
-          <div class="widget" id="demo-widget" aria-label="下班读秒挂件">
+          <div class="widget" id="demo-widget" aria-label="牛马收工挂件">
             <div class="widget-art" aria-hidden="true">
               <span class="mini-door"></span>
               <img src="../assets/running-briefcase.webp" alt="" width="112" height="112">
             </div>
             <div class="widget-heading">
-              <h3>下班读秒</h3>
-              <a href="#ledger-example">工时本</a>
+              <h3>牛马收工</h3>
+              <div class="widget-tools">
+                <a href="#ledger-example">工时本</a>
+                <button id="demo-hide-widget" type="button" aria-label="隐藏挂件" title="隐藏挂件">×</button>
+              </div>
             </div>
             <dl class="widget-money">
               <div>
@@ -81,6 +93,10 @@
             <button id="demo-reset" type="button">重播</button>
           </div>
         </footer>
+        <div class="menu-guide">
+          <p><strong>从菜单栏打开</strong> 点计时器图标，再选「显示挂件」。</p>
+          <button id="demo-try-menu" type="button">试试菜单栏</button>
+        </div>
         <noscript><p class="no-script">开启 JavaScript 后可体验实时滚动和下班结算。</p></noscript>
       </section>
     </section>
@@ -138,12 +154,12 @@
       <div class="download-panel">
         <img class="download-art" src="../assets/running-briefcase.webp" alt="" width="160" height="160" loading="lazy">
         <div class="download-copy">
-          <h2 id="download-title">下载下班读秒</h2>
-          <p>解压 ZIP，双击「下班读秒.app」。挂件出现后，设置月薪和下班时间，再点「上班打卡」。</p>
+          <h2 id="download-title">下载牛马收工</h2>
+          <p>解压 ZIP，双击「牛马收工.app」。挂件出现后，设置月薪和下班时间，再点「上班打卡」。</p>
         </div>
         <div class="download-action">
-          <a class="button download-button" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.1.2/after-work-countdown-macos-arm64.zip">下载 Mac 版</a>
-          <a class="release-link" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/tag/v1.1.2">GitHub 发布页 · v1.1.2</a>
+          <a class="button download-button" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/download/v1.2.0/niuma-shougong-macos-arm64.zip">下载 Mac 版</a>
+          <a class="release-link" href="https://github.com/ssbsunshengbo/after-work-countdown/releases/tag/v1.2.0">GitHub 发布页 · v1.2.0</a>
         </div>
       </div>
       <p class="download-note">Apple 芯片 Mac · macOS 13+。目前是预览包，尚未经过 Apple 公证，首次打开时系统可能提示无法验证开发者。</p>
@@ -151,7 +167,7 @@
   </main>
 
   <footer class="site-footer layout">
-    <a class="brand" href="./"><span>下班读秒</span></a>
+    <a class="brand" href="./"><span>牛马收工</span></a>
     <div>
       <a href="../">网页版倒计时</a>
       <a href="https://github.com/ssbsunshengbo/after-work-countdown">GitHub</a>

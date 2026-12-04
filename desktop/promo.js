@@ -12,6 +12,11 @@
   const tableEnd = byId('demo-table-end');
   const tableStatus = byId('demo-table-status');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menuControl = byId('demo-menu-control');
+  const menuTrigger = byId('demo-menu-trigger');
+  const menu = byId('demo-menu');
+  const showControl = byId('demo-show-widget');
+  const tryMenu = byId('demo-try-menu');
 
   const dailyPay = 18400 / 23;
   const priorPay = dailyPay * 11;
@@ -31,6 +36,22 @@
 
   function setText(element, value) {
     if (element.textContent !== value) element.textContent = value;
+  }
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuTrigger.setAttribute('aria-expanded', String(open));
+  }
+
+  function showWidget(animated) {
+    widget.hidden = false;
+    if (animated && !reducedMotion.matches) {
+      widget.animate([
+        { opacity: 0, transform: 'translateY(16px) scale(.97)' },
+        { opacity: 1, transform: 'translateY(-2px) scale(1)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
   }
 
   function showAmount(output) {
@@ -132,12 +153,40 @@
     render();
   });
 
+  menuTrigger.addEventListener('click', () => setMenu(menu.hidden));
+  showControl.addEventListener('click', () => {
+    showWidget(true);
+    setMenu(false);
+    menuTrigger.focus();
+  });
+  byId('demo-open-ledger').addEventListener('click', () => setMenu(false));
+  byId('demo-hide-widget').addEventListener('click', () => {
+    widget.hidden = true;
+    menuTrigger.focus();
+  });
+  tryMenu.addEventListener('click', () => {
+    widget.hidden = true;
+    setMenu(true);
+    showControl.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.hidden && event.target !== tryMenu && !menuControl.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setMenu(false);
+      menuTrigger.focus();
+    }
+  });
+
   byId('demo-reset').addEventListener('click', () => {
     offset = 0;
     epoch = performance.now();
     speed = 1;
     paused = false;
     checkoutAt = null;
+    setMenu(false);
+    showWidget(false);
     setText(pauseControl, '暂停');
     speedControl.setAttribute('aria-pressed', 'false');
     render();
