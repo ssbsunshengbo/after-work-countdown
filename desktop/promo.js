@@ -142,6 +142,7 @@
   dueControl.addEventListener('click', () => {
     offset = Math.max(elapsed(), timeUntilDue);
     epoch = performance.now();
+    checkoutAt ??= offset;
     render();
   });
 
