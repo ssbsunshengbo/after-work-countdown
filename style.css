@@ -383,32 +383,8 @@ button:focus-visible {
   text-underline-offset: .18em;
 }
 
-.reminder-settings {
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 1rem;
-  font-size: .9rem;
-}
-
-.reminder-settings summary,
 .sound-button {
-  color: var(--vermilion);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.reminder-settings label {
-  display: block;
-  margin-block: .8rem .35rem;
-}
-
-.reminder-settings input {
-  max-width: 100%;
-  font: inherit;
-}
-
-.reminder-settings input::file-selector-button,
-.sound-button {
+  margin-top: .5rem;
   padding: .45rem .65rem;
   border: 1px solid currentColor;
   border-radius: .3rem;
@@ -418,11 +394,6 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.sound-button {
-  margin-top: .5rem;
-}
-
-.reminder-hint,
 .reminder-status {
   margin: .45rem 0 0;
   overflow-wrap: anywhere;

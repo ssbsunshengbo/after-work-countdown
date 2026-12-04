@@ -10,10 +10,10 @@ const headline = document.querySelector('#headline');
 const seconds = document.querySelector('#seconds');
 const announcement = document.querySelector('#announcement');
 const reminder = document.querySelector('#clock-out-reminder');
-const reminderFile = document.querySelector('#reminder-file');
+const reminderTrack = document.querySelector('#reminder-track');
 const reminderStatus = document.querySelector('#reminder-status');
 const playReminderButton = document.querySelector('#play-reminder');
-const previewReminderButton = document.querySelector('#preview-reminder');
+const enableReminderButton = document.querySelector('#enable-reminder');
 const formatter = new Intl.NumberFormat('zh-CN');
 const storageKey = 'after-work-countdown.time';
 
@@ -21,39 +21,34 @@ let deadline = null;
 let timeoutId;
 let timerWasRunning = false;
 let audioContext;
-let reminderAudio;
+let reminderBuffer;
 let reminderSource;
-let fileSelection = 0;
 let playbackRevision = 0;
 
-const audioDatabase = new Promise((resolve, reject) => {
-  const request = indexedDB.open('after-work-countdown', 1);
-  request.onupgradeneeded = () => request.result.createObjectStore('settings');
-  request.onsuccess = () => resolve(request.result);
-  request.onerror = () => reject(request.error);
-});
-
-async function accessStoredAudio(mode, file) {
-  const database = await audioDatabase;
-  return new Promise((resolve, reject) => {
-    const transaction = database.transaction('settings', mode);
-    const store = transaction.objectStore('settings');
-    const request = mode === 'readwrite' ? store.put(file, 'reminder') : store.get('reminder');
-    transaction.oncomplete = () => resolve(request.result);
-    transaction.onabort = () => reject(transaction.error);
-  });
+function loadReminderBuffer() {
+  reminderBuffer ??= fetch(reminderTrack.src)
+    .then((response) => {
+      if (!response.ok) throw new Error('Could not load the clock-out bell');
+      return response.arrayBuffer();
+    })
+    .then((bytes) => audioContext.decodeAudioData(bytes))
+    .catch((error) => {
+      reminderBuffer = undefined;
+      throw error;
+    });
+  return reminderBuffer;
 }
 
-async function decodeReminder(file) {
-  audioContext ??= new AudioContext();
-  return audioContext.decodeAudioData(await file.arrayBuffer());
-}
-
-function setReminderAudio(file, buffer) {
-  reminderAudio = buffer;
-  reminderStatus.textContent = `已选：${file.name}`;
-  previewReminderButton.hidden = false;
-  playReminderButton.hidden = false;
+function enableReminderAudio() {
+  try {
+    audioContext ??= new AudioContext();
+    audioContext.resume().then(() => {
+      enableReminderButton.hidden = true;
+    }).catch(() => {});
+    loadReminderBuffer().catch(() => {});
+  } catch {
+    // The built-in audio player is still available.
+  }
 }
 
 function stopReminderAudio() {
@@ -62,77 +57,42 @@ function stopReminderAudio() {
     reminderSource.stop();
     reminderSource = null;
   }
+  reminderTrack.pause();
+  if (reminderTrack.readyState) reminderTrack.currentTime = 0;
+  reminderStatus.textContent = '';
 }
 
-async function playReminderAudio(userInitiated = false) {
-  if (!reminderAudio) return;
+async function playReminderAudio() {
   stopReminderAudio();
   const revision = playbackRevision;
   try {
-    if (userInitiated) await audioContext.resume();
-    if (revision !== playbackRevision || audioContext.state !== 'running') return;
-    const start = reminderAudio.duration >= 49 ? 22 : 0;
-    const duration = Math.min(27, reminderAudio.duration - start);
-    const source = audioContext.createBufferSource();
-    const volume = audioContext.createGain();
-    const now = audioContext.currentTime;
-    source.buffer = reminderAudio;
-    source.connect(volume).connect(audioContext.destination);
-    volume.gain.setValueAtTime(1, now + duration - Math.min(.4, duration / 2));
-    volume.gain.linearRampToValueAtTime(0, now + duration);
-    source.onended = () => {
-      if (reminderSource === source) reminderSource = null;
-      source.disconnect();
-      volume.disconnect();
-    };
-    source.start(now, start, duration);
-    reminderSource = source;
-  } catch {
-    reminderStatus.textContent = '浏览器暂时无法播放这段音频。';
+    if (audioContext?.state === 'running') {
+      const buffer = await loadReminderBuffer().catch(() => null);
+      if (revision !== playbackRevision) return;
+      if (buffer && audioContext.state === 'running') {
+        const source = audioContext.createBufferSource();
+        source.buffer = buffer;
+        source.connect(audioContext.destination);
+        source.onended = () => {
+          if (reminderSource === source) reminderSource = null;
+          source.disconnect();
+        };
+        source.start();
+        reminderSource = source;
+        return;
+      }
+    }
+    await reminderTrack.play();
+  } catch (error) {
+    if (revision !== playbackRevision) return;
+    reminderStatus.textContent = error.name === 'NotAllowedError'
+      ? '点「播放下班铃」开启声音。'
+      : '铃声暂时无法播放，可以再试一次。';
   }
 }
 
-reminderFile.addEventListener('change', async () => {
-  const [file] = reminderFile.files;
-  if (!file) return;
-  const selection = ++fileSelection;
-  reminderFile.value = '';
-  let buffer;
-  try {
-    buffer = await decodeReminder(file);
-  } catch {
-    if (selection === fileSelection) {
-      reminderStatus.textContent = '无法读取这段音频，请选一个 MP3 或 WAV 文件。';
-    }
-    return;
-  }
-  if (selection !== fileSelection) return;
-  setReminderAudio(file, buffer);
-
-  try {
-    await accessStoredAudio('readwrite', file);
-  } catch {
-    if (selection === fileSelection) reminderStatus.textContent = `已选：${file.name}（仅本次有效）`;
-  }
-});
-
-reminderFile.addEventListener('click', () => {
-  try {
-    audioContext ??= new AudioContext();
-    audioContext.resume().catch(() => {});
-  } catch {
-    // The file selector remains usable if the browser cannot start audio yet.
-  }
-});
-
-previewReminderButton.addEventListener('click', () => playReminderAudio(true));
-playReminderButton.addEventListener('click', () => playReminderAudio(true));
-
-accessStoredAudio('readonly').then(async (file) => {
-  if (!file || fileSelection) return;
-  const buffer = await decodeReminder(file);
-  if (!fileSelection) setReminderAudio(file, buffer);
-}).catch(() => {});
+playReminderButton.addEventListener('click', playReminderAudio);
+enableReminderButton.addEventListener('click', enableReminderAudio);
 
 function updateCountdown() {
   window.clearTimeout(timeoutId);
@@ -144,6 +104,7 @@ function updateCountdown() {
 
   if (finished) {
     deadline = null;
+    enableReminderButton.hidden = true;
     headline.textContent = '到点了，下班！';
     announcement.textContent = '到点了，下班！';
     document.body.classList.add('is-finished');
@@ -174,7 +135,7 @@ function startCountdown(time) {
 }
 
 function saveAndStart(time) {
-  audioContext?.resume().catch(() => {});
+  enableReminderAudio();
   try {
     window.localStorage.setItem(storageKey, time);
   } catch {
@@ -247,4 +208,5 @@ try {
 }
 if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(savedTime)) {
   startCountdown(savedTime);
+  enableReminderButton.hidden = !timerWasRunning || typeof AudioContext !== 'function';
 }
